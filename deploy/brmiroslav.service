@@ -1,0 +1,20 @@
+[Unit]
+Description=BrMiroslav SkillHub
+After=network.target
+[Service]
+Type=simple
+User=brmiroslav
+Group=brmiroslav
+WorkingDirectory=/opt/brmiroslav
+EnvironmentFile=/etc/brmiroslav.env
+ExecStart=/opt/brmiroslav/.venv/bin/python -m uvicorn local_fastapi.server:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/brmiroslav
+[Install]
+WantedBy=multi-user.target
