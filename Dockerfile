@@ -15,9 +15,13 @@ RUN useradd --system --create-home --home-dir /home/skillhub --uid 10001 skillhu
 COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir -r requirements.txt
 
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint
+RUN chmod +x /usr/local/bin/docker-entrypoint
+
 COPY --chown=skillhub:skillhub . .
 
 USER skillhub
 EXPOSE 8000
+EXPOSE 443
 
-CMD ["python", "-m", "uvicorn", "local_fastapi.server:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+ENTRYPOINT ["docker-entrypoint"]
